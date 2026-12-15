@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Quick Form Filler",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Fill a single field, one form or the entire page with sample data that fits each field.",
   "homepage_url": "https://github.com/lawrencekm/quick-form-filler",
   "minimum_chrome_version": "120",

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width">
+  <title>Quick Form Filler settings</title>
+  <link rel="stylesheet" href="ui.css">
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <main>
+    <h1>Quick Form Filler settings</h1>
+    <p class="saved" id="saved" role="status"></p>
+
+    <section>
+      <h2>Filling</h2>
+      <label class="row">Language <select id="language"></select></label>
+      <label class="row">Email addresses end in <input type="text" id="email-domain" spellcheck="false"></label>
+      <label class="check"><input type="checkbox" id="keep-typed"> Leave fields alone if I've already filled them in</label>
+    </section>
+
+    <section>
+      <h2>Your own values</h2>
+      <p>Anything you enter here is used instead of sample data. Leave a box empty to get a different sample each time.
+         These values stay on this computer.</p>
+      <div class="grid" id="own"></div>
+      <p class="warning">Passwords here are stored as plain text, so use a test password, never a real one.</p>
+    </section>
+
+    <section>
+      <h2>Keyboard shortcuts</h2>
+      <p id="shortcuts"></p>
+      <button type="button" class="link" id="change-shortcuts">Change shortcuts</button>
+    </section>
+  </main>
+  <script src="locales/registry.js"></script>
+  <script src="settings.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

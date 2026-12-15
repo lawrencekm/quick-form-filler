@@ -1,0 +1,23 @@
+/* Shared by the popup and the settings page. */
+:root {
+  --bg: #ffffff; --text: #1c2523; --muted: #5a6663; --line: #dde3e1; --input: #8a9693;
+  --card: #f0f5f4; --card-hover: #dcefec; --accent: #0f766e; --error: #b3261e;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1b2120; --text: #e6ecea; --muted: #a3afac; --line: #36403e; --input: #74817e;
+    --card: #27302e; --card-hover: #1f4540; --accent: #5fd0c3; --error: #f6aea9;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.45 system-ui, "Segoe UI", sans-serif; }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+input[type="text"], input[type="email"], input[type="tel"], input[type="url"], select {
+  padding: 6px 8px; border: 1px solid var(--input); border-radius: 6px; background: var(--bg);
+}
+input[type="checkbox"] { accent-color: var(--accent); }
+.link { padding: 2px 0; border: 0; background: none; color: var(--accent); }
+.link:hover { text-decoration: underline; }

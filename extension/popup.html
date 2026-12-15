@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Quick Form Filler</title>
+  <link rel="stylesheet" href="ui.css">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="actions">
+    <button type="button" data-scope="field" disabled>
+      <span class="name">Single field</span>
+      <span class="hint">Click the one you want</span>
+      <kbd></kbd>
+    </button>
+    <button type="button" data-scope="form" disabled>
+      <span class="name">Entire form</span>
+      <span class="hint" id="form-hint">Click the one you want</span>
+      <kbd></kbd>
+    </button>
+    <button type="button" data-scope="page" disabled>
+      <span class="name">Entire page</span>
+      <span class="hint" id="page-hint">Every field on the page</span>
+      <kbd></kbd>
+    </button>
+  </div>
+
+  <p id="status" role="status">Looking for fields…</p>
+
+  <footer>
+    <label>Language <select id="language"></select></label>
+    <button type="button" id="settings" class="link">Settings</button>
+  </footer>
+
+  <script src="locales/registry.js"></script>
+  <script src="settings.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

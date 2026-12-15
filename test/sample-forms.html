@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Sample forms for Quick Form Filler</title>
+  <style>
+    body { font: 15px/1.5 system-ui, sans-serif; max-width: 760px; margin: 32px auto; padding: 0 20px; }
+    form, .app { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 20px; margin: 0 0 32px; padding: 20px; border: 1px solid #ccc; border-radius: 8px; }
+    h2 { grid-column: 1 / -1; margin: 0; font-size: 18px; }
+    label { display: grid; gap: 2px; align-content: start; }
+    label.inline { display: flex; gap: 6px; align-items: center; }
+    .trap { position: absolute; left: -9999px; }
+    .hidden-input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+    .editor { border: 1px solid #999; min-height: 60px; padding: 6px; }
+  </style>
+</head>
+<body>
+  <h1>Sample forms</h1>
+
+  <form id="signup">
+    <h2>Sign up (clear labels)</h2>
+    <label>Title <select name="title"><option value="">Select…</option><option>Mr</option><option>Ms</option><option>Dr</option></select></label>
+    <label>First name <input name="first"></label>
+    <label>Last name * <input name="last" required></label>
+    <label>Work email <input type="email" name="work_email"></label>
+    <label>Confirm email <input name="email2"></label>
+    <label>Username <input name="user_name" maxlength="8"></label>
+    <label>Password <input type="password" name="pw" minlength="10"></label>
+    <label>Confirm password <input type="password" name="pw2"></label>
+    <label>Mobile number <input type="tel" name="mobile"></label>
+    <label>Date of birth <input type="date" name="dob" max="2008-12-31"></label>
+    <label>Age <input type="number" name="age" min="18" max="99"></label>
+    <label>Website <input type="url" name="site"></label>
+    <fieldset><legend>Gender</legend>
+      <label class="inline"><input type="radio" name="gender" value="m"> Male</label>
+      <label class="inline"><input type="radio" name="gender" value="f"> Female</label>
+    </fieldset>
+    <fieldset><legend>Interests</legend>
+      <label class="inline"><input type="checkbox" name="interest" value="music"> Music</label>
+      <label class="inline"><input type="checkbox" name="interest" value="sport"> Sport</label>
+      <label class="inline"><input type="checkbox" name="interest" value="food"> Food</label>
+    </fieldset>
+    <label class="inline"><input type="checkbox" name="tos"> I agree to the terms and conditions</label>
+    <label class="inline"><input type="checkbox" name="news"> Send me marketing offers</label>
+    <div class="trap"><label>Leave this empty <input name="honeypot" tabindex="-1"></label></div>
+    <input type="hidden" name="token" value="abc">
+    <button>Sign up</button>
+  </form>
+
+  <form id="checkout">
+    <h2>Checkout (names and placeholders only)</h2>
+    <input name="shipping[fullName]" placeholder="Name">
+    <input name="shipping[addressLine1]" placeholder="Address">
+    <input name="shipping[addressLine2]" placeholder="Apt, suite, etc. (optional)">
+    <input name="shipping[city]" placeholder="City">
+    <select name="shipping[country]" id="country"><option value="">Country</option><option value="KE">Kenya</option><option value="GB">United Kingdom</option><option value="US">United States</option></select>
+    <select name="shipping[state]" id="state" disabled><option value="">State</option></select>
+    <input name="shipping[zip]" placeholder="ZIP" pattern="\d{5}">
+    <input name="companyEmail" placeholder="Company email">
+    <input autocomplete="cc-number" name="x1" placeholder="1234 1234 1234 1234">
+    <input name="x2" placeholder="MM / YY">
+    <input name="cvv" placeholder="CVC" maxlength="3">
+    <input name="coupon" placeholder="ABC-1234" pattern="[A-Z]{3}-[0-9]{4}">
+    <button>Pay</button>
+  </form>
+
+  <form id="types">
+    <h2>Every input type</h2>
+    <label>Quantity <input type="number" name="qty" min="2" max="10" step="2"></label>
+    <label>Amount <input type="number" name="amount" min="0.5" step="0.25"></label>
+    <label>Satisfaction <input type="range" name="range" min="0" max="10"></label>
+    <label>Favourite colour <input type="color" name="color"></label>
+    <label>Check-in date <input type="date" name="checkin"></label>
+    <label>Check-out date <input type="date" name="checkout"></label>
+    <label>Appointment time <input type="time" name="time" min="09:00" max="17:00" step="900"></label>
+    <label>Meeting <input type="datetime-local" name="meeting"></label>
+    <label>Start month <input type="month" name="month"></label>
+    <label>Week <input type="week" name="week"></label>
+    <label>Departure date <input name="depart" placeholder="DD/MM/YYYY"></label>
+    <label>Skills <select name="skills" multiple><option>HTML</option><option>CSS</option><option>JavaScript</option></select></label>
+    <label>Browser <input name="browser" list="browsers"><datalist id="browsers"><option value="Chrome"><option value="Edge"></datalist></label>
+    <label>CV <input type="file" name="cv"></label>
+    <label>Message <textarea name="msg" maxlength="60"></textarea></label>
+    <div><div id="ed-label">Notes</div><div class="editor" contenteditable="true" aria-labelledby="ed-label" id="editor"></div></div>
+    <label>Already typed <input name="typed" value="Keep me"></label>
+    <label>Locked <input name="readonly" readonly value="Locked"></label>
+    <button>Send</button>
+  </form>
+
+  <div class="app" id="app">
+    <h2>App-style form (no form tag)</h2>
+    <div><span>Organisation</span><div><input id="f-1"></div></div>
+    <div><span>Position</span><div><input id="f-2"></div></div>
+    <label class="inline"><input type="checkbox" class="hidden-input" id="consent"> I accept the privacy policy</label>
+    <label>Do you have a pet?
+      <select id="pet"><option value="">Choose one</option><option value="yes">Yes</option></select></label>
+    <label id="pet-name-row" hidden>Pet's favourite toy <input id="pet-name"></label>
+    <shadow-field></shadow-field>
+    <button type="button">Save</button>
+  </div>
+
+  <script>
+    // A list that loads after the country is chosen.
+    document.getElementById('country').addEventListener('change', (e) => setTimeout(() => {
+      const state = document.getElementById('state');
+      state.disabled = false;
+      const states = e.target.value === 'US'
+        ? ['AZ', 'CO', 'GA', 'IL', 'MA', 'OR', 'TX', 'WA'] : ['Other'];
+      state.replaceChildren(new Option('State', ''), ...states.map((s) => new Option(s, s)));
+    }, 200));
+    // A question that appears because of another answer.
+    document.getElementById('pet').addEventListener('change', (e) => {
+      const row = document.getElementById('pet-name-row');
+      row.hidden = e.target.value !== 'yes';
+      row.style.display = row.hidden ? 'none' : '';
+    });
+    document.getElementById('pet-name-row').style.display = 'none';
+    customElements.define('shadow-field', class extends HTMLElement {
+      connectedCallback() { this.attachShadow({ mode: 'open' }).innerHTML = '<label>Postcode <input></label>'; }
+    });
+    document.querySelectorAll('form').forEach((f) => f.addEventListener('submit', (e) => {
+      e.preventDefault();
+      document.title = `SUBMITTED ${f.id}`;
+    }));
+  </script>
+</body>
+</html>

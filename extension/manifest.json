@@ -1,0 +1,44 @@
+{
+  "manifest_version": 3,
+  "name": "Quick Form Filler",
+  "version": "1.0.0",
+  "description": "Fill a single field, one form or the entire page with sample data that fits each field.",
+  "homepage_url": "https://github.com/lawrencekm/quick-form-filler",
+  "minimum_chrome_version": "120",
+  "permissions": ["activeTab", "scripting", "storage", "contextMenus"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Quick Form Filler",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png"
+    }
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "commands": {
+    "fill-field": {
+      "suggested_key": { "default": "Alt+Shift+1" },
+      "description": "Fill the field with the cursor, or pick one"
+    },
+    "fill-form": {
+      "suggested_key": { "default": "Alt+Shift+2" },
+      "description": "Fill the form with the cursor, or pick one"
+    },
+    "fill-page": {
+      "suggested_key": { "default": "Alt+Shift+3" },
+      "description": "Fill the entire page"
+    }
+  }
+}

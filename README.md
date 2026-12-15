@@ -6,7 +6,7 @@
 Fill a single field, a form or a whole page in one click. It works out what each field is asking
 for and enters sample data that fits, so you can test forms without typing.
 
-Works with Chrome and Edge.
+Works with Chrome, Edge and Brave.
 
 ![A sign-up form filled in, next to the popup](docs/popup.png)
 
@@ -19,7 +19,7 @@ Works with Chrome and Edge.
 
 ### 2. Add it to your browser
 
-1. Open `chrome://extensions` (in Edge `edge://extensions`).
+1. Open `chrome://extensions` (in Edge `edge://extensions`, in Brave `brave://extensions`).
 2. Turn on **Developer mode**.
 3. Click **Load unpacked** and choose the **`extension`** folder inside the folder you extracted.
 4. Click the puzzle-piece icon in the toolbar and pin **Quick Form Filler**.
